@@ -1,0 +1,142 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding-top: 12px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: calc(var(--header-height) - 12px);
+  padding: 0 0.6rem 0 1.4rem;
+  background: var(--color-glass);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+
+  .scrolled & {
+    border-color: var(--color-border);
+    box-shadow: var(--shadow);
+  }
+}
+
+.logo {
+  flex-shrink: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-dark);
+  text-decoration: none;
+}
+
+/*
+ * When the screen is too narrow for all links, the nav scrolls sideways
+ * inside the bar instead of spilling out of it.
+ */
+.nav {
+  --nav-fade-size: 32px;
+
+  display: flex;
+  gap: 0.25rem;
+  min-width: 0; /* lets the nav shrink below its content width */
+  margin-left: auto;
+  padding: 6px; /* room for the focus outline, which the scroll area would clip */
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-padding-inline: var(--nav-fade-size); /* a focused link scrolls clear of the fade */
+}
+
+/*
+ * Fade the nav's edges while there are hidden links on that side.
+ * The animation follows the nav's own scroll position, so:
+ *   - at the start only the right edge fades, at the end only the left;
+ *   - when everything fits there is no scroll, so no fade at all.
+ * Browsers without scroll-driven animations simply show no fade.
+ */
+@property --fade-left {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-right {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@supports (animation-timeline: scroll()) {
+  .nav {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--fade-left),
+      black calc(100% - var(--fade-right)),
+      transparent
+    );
+    animation: nav-edge-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
+
+@keyframes nav-edge-fade {
+  from {
+    --fade-left: 0px;
+    --fade-right: var(--nav-fade-size);
+  }
+  10%,
+  90% {
+    --fade-left: var(--nav-fade-size);
+    --fade-right: var(--nav-fade-size);
+  }
+  to {
+    --fade-left: var(--nav-fade-size);
+    --fade-right: 0px;
+  }
+}
+
+.nav-link {
+  flex-shrink: 0;
+  padding: 0.5rem 0.95rem;
+  white-space: nowrap;
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: 999px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+
+  &:hover,
+  &.active {
+    color: var(--color-dark);
+    background: var(--color-surface-2);
+  }
+}
+
+main {
+  padding-block: 2rem;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+/* phone */
+@media (max-width: 560px) {
+  .bar {
+    gap: 0.75rem;
+    padding-left: 1rem;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0.7rem;
+  }
+}
