@@ -1,0 +1,68 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s var(--ease-out),
+    box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+.btn-primary {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  box-shadow: 0 8px 24px color-mix(in oklab, var(--color-primary) 35%, transparent);
+
+  &:hover {
+    background: var(--color-primary-dark);
+  }
+}
+
+.btn-outline {
+  color: var(--color-dark);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+
+  &:hover {
+    border-color: var(--color-dark);
+  }
+}
+
+.btn-outline-light {
+  color: var(--color-on-inverse);
+  background: transparent;
+  border-color: color-mix(in oklab, var(--color-on-inverse) 35%, transparent);
+
+  &:hover {
+    border-color: var(--color-on-inverse);
+  }
+}
+
+.btn-ghost {
+  color: var(--color-dark);
+  background: transparent;
+
+  &:hover {
+    background: var(--color-surface-2);
+  }
+}

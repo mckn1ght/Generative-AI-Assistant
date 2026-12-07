@@ -1,0 +1,95 @@
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-dark);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Small label above a section title, e.g. "• Servicii" */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+.section-title {
+  margin: 0.75rem 0 1.25rem;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.05;
+}
+
+/* Italic serif accent inside headings: <h1>Analize <em class="accent">precise</em></h1> */
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-primary);
+}
+
+.lead {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+/* Long-form text (legal pages) */
+.prose {
+  max-width: 780px;
+  line-height: 1.85;
+
+  h2,
+  h3,
+  h4 {
+    margin: 2.5rem 0 0.75rem;
+  }
+
+  strong {
+    color: var(--color-dark);
+  }
+
+  a {
+    color: var(--color-primary);
+    word-break: break-word;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.4rem;
+  }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+
+  td,
+  th {
+    padding: 0.5rem 0.75rem;
+    vertical-align: top;
+    border: 1px solid var(--color-border);
+  }
+}

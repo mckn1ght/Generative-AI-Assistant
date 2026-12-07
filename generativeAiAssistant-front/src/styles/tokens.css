@@ -1,0 +1,70 @@
+/*
+ * Design tokens: every colour, size and font the app uses.
+ * Change a value here and it updates everywhere.
+ *
+ * Colours use light-dark(<light value>, <dark value>).
+ * The browser picks one based on `color-scheme`:
+ *   - by default it follows the OS setting;
+ *   - <html data-theme="light"> or <html data-theme="dark"> forces one.
+ *
+ * Breakpoints (CSS variables can't be used in media queries, so use these numbers):
+ *   phone  → @media (max-width: 560px)
+ *   tablet → @media (max-width: 900px)
+ *   laptop → @media (max-width: 1024px)
+ */
+
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root {
+  /* Fonts */
+  --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  /* Layout */
+  --header-height: 76px;
+  --container-width: 1240px;
+
+  /* Corners */
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 32px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Colours */
+  --color-bg: light-dark(#fbf8f7, #110e0f);
+  --color-surface: light-dark(#ffffff, #1a1617);
+  --color-surface-2: light-dark(#f4eeec, #231e1f);
+  --color-text: light-dark(#4a4144, #cfc5c7);
+  --color-dark: light-dark(#1d1114, #fbf3f2);
+  --color-muted: light-dark(#85797c, #94888a);
+  --color-border: light-dark(#ece4e2, #2f2829);
+  --color-primary: light-dark(#e5403b, #ff5a53);
+  --color-primary-dark: light-dark(#c4231e, #ff7b75);
+  --color-on-primary: light-dark(#ffffff, #1d0606);
+  --color-inverse: light-dark(#1d1114, #0a0809);
+  --color-on-inverse: light-dark(#f5eeec, #e9e0e1);
+  --color-success: light-dark(#138a52, #3ecf8e);
+  --color-glass: light-dark(rgb(255 255 255 / 0.72), rgb(26 22 23 / 0.7));
+
+  /* Colours derived from the ones above */
+  --color-primary-soft: color-mix(in oklab, var(--color-primary) 12%, transparent);
+  --color-focus: color-mix(in oklab, var(--color-primary) 40%, transparent);
+
+  /* Shadows */
+  --shadow:
+    0 1px 2px light-dark(rgb(29 17 20 / 0.04), rgb(0 0 0 / 0.4)),
+    0 12px 32px light-dark(rgb(29 17 20 / 0.06), rgb(0 0 0 / 0.35));
+  --shadow-lg: 0 30px 80px light-dark(rgb(29 17 20 / 0.12), rgb(0 0 0 / 0.5));
+}
