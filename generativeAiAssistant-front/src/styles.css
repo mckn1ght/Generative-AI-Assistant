@@ -2,6 +2,10 @@
  * Global styles entry point.
  * Component-specific styles live next to each component (*.css).
  */
+/* Fonts, served from this app (npm packages from Fontsource), not from Google. */
+@import '@fontsource-variable/geist'; /* Geist, all weights: body text */
+@import '@fontsource/instrument-serif/400-italic.css'; /* Instrument Serif italic: the .accent text */
+
 @import './styles/tokens.css';
 @import './styles/base.css';
 @import './styles/typography.css';
